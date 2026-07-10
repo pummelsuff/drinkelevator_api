@@ -56,9 +56,8 @@ class LiftService:
             data = r.json()
             return {
                 "state": data.get("state", "UNKNOWN"),
-                "glass_present": data.get("glass_present", False),
                 "current_ingredient": data.get("current_ingredient", 0),
                 "ingredient_count": data.get("ingredient_count", 0),
             }
         except Exception:
-            return {"state": "ERROR", "glass_present": False}
+            return {"state": "ERROR"}
