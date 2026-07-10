@@ -7,3 +7,4 @@ class Bottle(BaseModel):
     level: float
     capacity: Optional[float] = None
     valve_id: Optional[str] = None
+    drink_id: Optional[str] = None
