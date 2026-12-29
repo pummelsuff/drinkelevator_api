@@ -1,12 +1,14 @@
 from contextlib import asynccontextmanager
 import socket
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
 from zeroconf import ServiceInfo, Zeroconf
 
 from api.routes.bottles import router as bottles_router
 from api.routes.glass import router as glass_router
 from api.routes.lift import router as lift_router
+from api.services.lift_service import EspError
 
 zeroconf: Zeroconf | None = None
 
@@ -57,6 +59,11 @@ app = FastAPI(title="DrinkElevator API", redirect_slashes=False, lifespan=lifesp
 app.include_router(bottles_router)
 app.include_router(glass_router)
 app.include_router(lift_router)
+
+
+@app.exception_handler(EspError)
+def esp_error_handler(_: Request, exc: EspError):
+    return JSONResponse(status_code=exc.status_code, content=exc.content)
 
 
 @app.get("/")
